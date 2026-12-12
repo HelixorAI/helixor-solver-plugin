@@ -135,15 +135,16 @@ shasum -a 256 -c SHA256SUMS
 
 ### Point the client at a service
 
-The client reads two environment variables. It sends the token as
+Replace the example URL with your service address. At the silent prompt, paste your token and press Enter. The client reads two environment variables. It sends the token as
 `Authorization: Bearer <token>` and sends no other identity headers.
 
 ```bash
-export HELIXOR_SOLVER_URL=<your solver service address>
+export HELIXOR_SOLVER_URL='https://solver.example.com'
 ```
 
 ```bash
-export HELIXOR_SOLVER_TOKEN=<your token>
+read -rs HELIXOR_SOLVER_TOKEN
+export HELIXOR_SOLVER_TOKEN
 ```
 
 If you run `helixor-solver-server` yourself for local testing, start it on any
